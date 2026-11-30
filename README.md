@@ -63,7 +63,7 @@ citados en la sección «Créditos».
 | Pygame | Comunidad de Pygame (originalmente Pete Shinners) | Ventana gráfica, menú de selección de modo(local/en linea) y tablero | LGPL |
 | Socket | Python Software Foundation (biblioteca estándar de Python) | Conexión cliente-servidor y envío de jugadas en el modo en línea | PSF License |
 | Threading | Python Software Foundation (biblioteca estándar de Python) | Recepción de datos de red en segundo plano sin congelar la ventana gráfica | PSF License |
-
+| Time | Python Software Foundation (biblioteca estándar de Python) | Pausas breves (time.sleep(0.1)) en server.py para evitar que los paquetes consecutivos de tablero y fin de partida se concatenen en el buffer TCP | PSF License |
 ### Uso de IA
 
 <!-- Si no usaron IA, escriban: «No se usaron herramientas de IA». -->
@@ -71,3 +71,4 @@ citados en la sección «Créditos».
 | Herramienta | Para qué la usamos | Qué revisamos o cambiamos nosotros |
 |---|---|---|
 | GEMINI IA | Ayudó a corregir validaciones en ciertos while que daba error. | Cambiamos ciertos while que nos producía un error lógico al momento de ejecutar el programa. |
+| Claude | Nos ayudó a realizar el server.py y el cliente.py, otorgando los import que necesitamos y ciertas partes del código que nosotros desconociamos como funcionaba | Revisamos en base a nuestro poco conocimiento sobre programación para juegos online, y cambiamos ciertas partes del juego las cuales daban error al escribir el programa, |
