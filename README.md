@@ -15,18 +15,18 @@ Juego por turnos para dos jugadores con modo local y, más adelante, modo multij
 Requiere Python 3. Desde la carpeta del repositorio:
 
 ```
-python juego.py          (menú)
-python game_logic.py     (validación de la jugada y fin de la partida)
+python juego.py          (partida completa)
+python game_logic.py     (lógica del juego, y sus funciones)
 ```
 
 ## Estructura del repositorio
 
 | Archivo | Qué hace | Estado |
 |---|---|---|
-| `juego.py` | Es la parte que corresponde y muestra el menú hasta que el usuario mediante las diferentes opciones decida salir. Es la parte DF1 del programa. | Terminado |
-| `game_logic.py` | Es la parte encargada de revisar toda la parte lógica y que se encarga de verificar si el espacio de una ficha está disponible para jugar o si se necesita ocupar otro espacio(DF2). Tambien verifica el final de la partida, comprueba si durante la partida, el usuario no ha logrado completar 3 ficha en una fila y en caso de hacerlo mostrar el mensaje de ganador(DF3).  | Terminado |
-| `server.py` | Será el encargado de abrir un socket donde ambos equipos puedan jugar, se esperará al jugador 2, y al momento de empezar la jugada se enviará el estado de mesa y recibiran las jugadas. | Pendiente |
-| `client.py` | Será el encargado de conectarse al servidor mediante una diracción IP seleccionada por nosotros,va a mostrar la mesa y enviará las jugadas realizadas al jugador2. | Pendiente |
+| `juego.py` | Es la parte donde se ejecuta una partida completa de modo local, utilizando todas las funciones y validaciones y siendo funcional. | Terminado |
+| `game_logic.py` | Es la parte encargada de revisar toda la parte lógica y que se encarga de verificar si el espacio de una ficha está disponible para jugar o si se necesita ocupar otro espacio(DF2). Tambien verifica el final de la partida, comprueba si durante la partida, el usuario no ha logrado completar 3 ficha en una fila y en caso de hacerlo mostrar el mensaje de ganador(DF3). Es decir que se encarga de toda la lógica detrás del juego.py sin utilizar input ni print, solo asignando variables para no generar errores | Terminado |
+| `server.py` | El encargado de abrir un socket donde ambos equipos puedan jugar, se esperará al jugador 2, y al momento de empezar la jugada se enviará el estado de mesa y recibiran las jugadas. | En proceso |
+| `client.py` | El encargado de conectarse al servidor mediante una diracción IP seleccionada por nosotros,va a mostrar la mesa y enviará las jugadas realizadas al jugador2. | En proceso |
 | `diseno/` | Diagramas `.rap` de la Fase 2 | Subido |
 
 ## Del diseño al código
