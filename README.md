@@ -25,7 +25,7 @@ python game_logic.py     (lógica del juego, y sus funciones)
 |---|---|---|
 | `juego.py` | Es la parte donde se ejecuta una partida completa de modo local, utilizando todas las funciones y validaciones y siendo funcional. | Terminado |
 | `game_logic.py` | Es la parte encargada de revisar toda la parte lógica y que se encarga de verificar si el espacio de una ficha está disponible para jugar o si se necesita ocupar otro espacio(DF2). Tambien verifica el final de la partida, comprueba si durante la partida, el usuario no ha logrado completar 3 ficha en una fila y en caso de hacerlo mostrar el mensaje de ganador(DF3). Es decir que se encarga de toda la lógica detrás del juego.py sin utilizar input ni print, solo asignando variables para no generar errores | Terminado |
-| `server.py` | El encargado de abrir un socket donde ambos equipos puedan jugar, se esperará al jugador 2, y al momento de empezar la jugada se enviará el estado de mesa y recibiran las jugadas. | En proceso |
+| `server.py` | Es el encargado de abrir un socket TCP en el puerto 5000 ("0.0.0.0"), esperará al jugador 2, controla los turnos, valida las jugadas recibidas, verifica si hay ganador o empate y envia el estado actualizado al cliente | Terminado |
 | `client.py` | El encargado de conectarse al servidor mediante una diracción IP seleccionada por nosotros,va a mostrar la mesa y enviará las jugadas realizadas al jugador2. | En proceso |
 | `diseno/` | Diagramas `.rap` de la Fase 2 | Subido |
 
@@ -72,3 +72,12 @@ citados en la sección «Créditos».
 |---|---|---|
 | GEMINI IA | Ayudó a corregir validaciones en ciertos while que daba error. | Cambiamos ciertos while que nos producía un error lógico al momento de ejecutar el programa. |
 | Claude | Nos ayudó a realizar el server.py y el cliente.py, otorgando los import que necesitamos y ciertas partes del código que nosotros desconociamos como funcionaba | Revisamos en base a nuestro poco conocimiento sobre programación para juegos online, y cambiamos ciertas partes del juego las cuales daban error al escribir el programa, |
+
+## Cambios realizados en el Servidor ("server.py")
+* Se programo "server.py" usando la librería "socket" (TCP, puerto 5000) y "time" para recibir la conexion en la red lan ("0.0.0.0").
+*  Controla los turnos entre el Jugador 1 (local) y el Jugador 2 (cliente), valida las jugadas remotas para que no se ingresen letras o casillas ocupadas, y envía el tablero actualizado tras cada movimiento.
+
+## Uso de IA (Servidor)
+*  **Herramienta:** Gemini IA.
+*  **Para qué se usó:** Estructura el envío y recepción del mensaje TCP ("send" y "recv") y las pausas ("time.sleep").
+*  **Qué revisamos:** Probamos la conexión en consola y adaptamos las variables ("t", "gana", "jugadas") al código base del equipo. 
