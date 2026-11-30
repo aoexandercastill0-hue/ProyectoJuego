@@ -2,7 +2,7 @@
 
 Proyecto integrador de primer nivel · Lógica de Programación · UIDE · Paralelo B
 
-Juego por turnos para dos jugadores con modo local y, más adelante, modo multijugador cliente-servidor en red LAN.
+Juego por turnos para dos jugadores con modo local y, un modo multijugador cliente-servidor en red LAN.
 
 ## Integrantes
 
