@@ -17,6 +17,9 @@ Requiere Python 3. Desde la carpeta del repositorio:
 ```
 python juego.py          (partida completa)
 python game_logic.py     (lógica del juego, y sus funciones)
+python server.py         (Jugador 1 - X; ejecuta primero el programa)
+python cliente.py        (Jugador 2 - O; en otro terminal, ejecuta el programa al tener
+el servidor encendido)
 ```
 
 ## Estructura del repositorio
@@ -28,6 +31,14 @@ python game_logic.py     (lógica del juego, y sus funciones)
 | `server.py` | Es el encargado de abrir un socket TCP en el puerto 5000 ("0.0.0.0"), esperará al jugador 2, controla los turnos, valida las jugadas recibidas, verifica si hay ganador o empate y envia el estado actualizado al cliente | Terminado |
 | `client.py` | Se conecta al servidor mediante una dirección IP asignada y mediante el puerto, envía el nombre del jugador 2 y continua con el programa según la configuración del servidor, recibe el tablero actualizado por parte del servidor y envía la casilla seleccionada cuando es su turno para que un nuevo tablero actualizado pueda ser recibido por el servidor. | Terminado |
 | `diseno/` | Diagramas `.rap` de la Fase 2 | Subido |
+
+## Tabla
+
+| Función | Archivo | Recibe | Devuelve | Diagrama de la fase 2 |
+|---|---|---|---|---|
+| Inicializar tablero | game_logic.py | 9 posiciones | Lista t con las casillas del 1 al 9 vacía | DF2 (Validación de la jugada) |
+| Validar nombres | game_logic.py | nombreX, nombreO | Actualiza "válida" o manda un mensaje de error | DF2 (Validación de jugada) | 
+| Cambiar turno | game_logic.py | gana, turno, nombreX, nombreO | Actualiza "turno" y "actual" cuando "gana = 0" | DF1 (Partida completa)
 
 ## Del diseño al código
 
