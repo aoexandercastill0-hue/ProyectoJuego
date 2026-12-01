@@ -26,7 +26,7 @@ python game_logic.py     (lógica del juego, y sus funciones)
 | `juego.py` | Es la parte donde se ejecuta una partida completa de modo local, utilizando todas las funciones y validaciones y siendo funcional. | Terminado |
 | `game_logic.py` | Es la parte encargada de revisar toda la parte lógica y que se encarga de verificar si el espacio de una ficha está disponible para jugar o si se necesita ocupar otro espacio(DF2). Tambien verifica el final de la partida, comprueba si durante la partida, el usuario no ha logrado completar 3 ficha en una fila y en caso de hacerlo mostrar el mensaje de ganador(DF3). Es decir que se encarga de toda la lógica detrás del juego.py sin utilizar input ni print, solo asignando variables para no generar errores | Terminado |
 | `server.py` | Es el encargado de abrir un socket TCP en el puerto 5000 ("0.0.0.0"), esperará al jugador 2, controla los turnos, valida las jugadas recibidas, verifica si hay ganador o empate y envia el estado actualizado al cliente | Terminado |
-| `client.py` | El encargado de conectarse al servidor mediante una diracción IP seleccionada por nosotros,va a mostrar la mesa y enviará las jugadas realizadas al jugador2. | En proceso |
+| `client.py` | Se conecta al servidor mediante una dirección IP asignada y mediante el puerto, envía el nombre del jugador 2 y continua con el programa según la configuración del servidor, recibe el tablero actualizado por parte del servidor y envía la casilla seleccionada cuando es su turno para que un nuevo tablero actualizado pueda ser recibido por el servidor. | Terminado |
 | `diseno/` | Diagramas `.rap` de la Fase 2 | Subido |
 
 ## Del diseño al código
@@ -37,10 +37,14 @@ python game_logic.py     (lógica del juego, y sus funciones)
 | DF2 Validación de la jugada | `game_logic.py`, líneas 1-41 |En Raptor se utilizo bucles con imput para poder validar la casilla y posterior seguir a la jugada, en python se realizo todas las validaciones y la estructura del juego sin ningún input ni print, así para tener la lógica del juego, y las funciones que va a realizar, por ello para que sea entendible y no ocurra errores, se coloco valores a las variables que sirven de ejemplo. La validación de nombre y casilla se utilizo selecciones con variables booleanas, de igual forma para la validación de casillas, y se añadió la lógica que tendrá la partida. |
 | DF3 Fin de la partida | `game_logic.py`, líneas 43-78 | En el diagrama el cilo termina cuando gana == 1 or jugadas == 9, ya que en python el while funciona al revés, al pasarlo al código lo cambiamos a while gana !=  1 and jugadas != 9. También se agregaran variables al inicio como lo son: actual, jugador1 y jugador2 y también colocamos que si un jugador escribe algo que no es un número, y valga 0 con el fin que el programa no se caiga debido a esto. Adicional se añadió una demostración del tablero para que cada casilla tenga su espacio. |
 
-<!-- El bucle de turnos de DF1 (la partida completa) se programa en la Fase 4. -->
+## Cambios desde la fase 3
 
-<!-- Ejemplo (dominó): DF2 · game_logic.py, líneas 20-31 · El Loop de RAPTOR pasó a ser un while que se repite
-mientras el número de ficha no esté en la mano del jugador o no encaje en un extremo. -->
+- 'juego.py': la opción "Jugar" ya no solo imprime la palabra "Juego". Ahora ya pide los nombres de los dos jugadores, crea el tablero y ejecuta la partida completa mediante el uso de turnos (DF1), hace uso de la validación de casillas (DF2) y en cada aronda detecta si hay un ganado o empate (DF3).
+- Se creó 'server.py': en este el jugador 1 (X) abre un socket en el puerto 5000 y con esto espera a que el jugador 2 se conecte al servidor para empezar a ejecutar el programa, se juega sus turnos por consola y se recibe la respuesta del jugador O mediante la red.
+- Se creó 'cliente.py': el jugador 2 (O) se conecta a la IP indicada, en este caso usamos 127.0.0.1 por defecto, el cliente envía su nombre, recibe y muestra el tablero actualizado y envía la casilla elegida hacia el servidor cuando es su turno.
+- El 'server.py': se encarga de calidar la casilla recibida, verificando que sea un número entre 1 y 9 y que su debida casilla esté libre, en caso contrario muestra un mensaje de error.
+- Se agregó 'time.sleep(0.1)' en el servidor para que los dos mensajes seguidos no lleguen juntos al momento de que los datos o el mensaje llegue a la otra cmputadora.
+- Conectamos el 'server.py' y el 'cliente.py' para que logren entenderse mediante mensajes fijos: usamos "Tablero" para que se mande el tablero, "tu_turno" para avisarle al cliente que le toca jugar, "Flipante" para mencionar que la jugada fue válida, un mensjae de error en caso que la casilla sea incorrecta y "Fin" junto al resultado cuando la partida se de por finalizada.
 
 ## Video explicativo
 
