@@ -51,6 +51,8 @@ python game_logic.py     (lógica del juego, y sus funciones)
 [https://youtu.be/flracy9UQKM] (máximo 5 minutos: el menú, la validación con una jugada inválida, el fin de la partida y cómo
 tradujimos un diagrama a código).
 
+[https://youtu.be/D0BsufQf_ek] (una partida completa con una jugada inválida y la explicación de dos funciones de game_logic.py. Participan todos los integrantes.)
+
 ## Licencia
 
 Este proyecto se distribuye bajo la licencia [MIT]. El texto completo está en el archivo `LICENSE`.
